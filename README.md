@@ -4,16 +4,16 @@ A small club events app: an Express + Prisma API (`server/`) and a React client 
 Fill in the sections marked `TODO`. Search the project for `TODO` to find them all.
 
 ## Setup
-You need Node.js 20+, PostgreSQL running locally, and Docker (for Task 4).
+You need Node.js 20+ and Docker. No other software is needed.
 
 ```bash
-# 1. database
-createdb clubevents
+# 1. database (leave it running)
+docker compose -f docker-compose.db.yml up -d
 
 # 2. server
 cd server
 npm install
-cp .env.example .env      # then set DATABASE_URL to your own Postgres user and password
+cp .env.example .env
 npm run db:setup          # creates the tables and 8 sample events
 npm run dev               # http://localhost:3000
 
@@ -23,6 +23,8 @@ npm install
 cp .env.example .env
 npm run dev               # http://localhost:5173
 ```
+
+When you are done: `docker compose -f docker-compose.db.yml down`.
 
 ## Check your work
 | Task | Command |

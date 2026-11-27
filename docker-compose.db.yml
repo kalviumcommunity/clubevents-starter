@@ -1,0 +1,14 @@
+# Provided. Starts only a PostgreSQL database for local development.
+name: clubevents-dev
+services:
+  db:
+    image: postgres:15
+    env_file:
+      - ./server/.env.docker
+    ports:
+      - "5432:5432"
+    volumes:
+      - dev_data:/var/lib/postgresql/data
+
+volumes:
+  dev_data:
