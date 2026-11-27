@@ -31,6 +31,11 @@ npm run dev               # http://localhost:5173
 | 2 | `cd server && npm run test:2` |
 | 3 | `cd client && npm test` |
 | 4 | `bash scripts/check-docker.sh` (from the project root) |
-| 5 | `cd server && npm run test:5`, then deploy and fill in `DEPLOY.md` |
+| 5 | `cd server && npm run test:5`, then deploy and add the live URL below |
 
 The checks are the same ones used for marking.
+
+## Live deployment
+TODO Task 5: after you deploy the API, write its live URL here (replace the line below).
+
+Live API URL: TODO
