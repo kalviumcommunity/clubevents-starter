@@ -4,7 +4,7 @@ services:
   db:
     image: postgres:15
     env_file:
-      - ./server/.env.docker
+      - ../server/.env.docker
     ports:
       - "5432:5432"
     volumes:

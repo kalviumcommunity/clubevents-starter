@@ -7,24 +7,25 @@ Fill in the sections marked `TODO`. Search the project for `TODO` to find them a
 You need Node.js 20+ and Docker. No other software is needed.
 
 ```bash
-# 1. database (leave it running)
-docker compose -f docker-compose.db.yml up -d
+# 1. database: run this in its own terminal and leave it running
+cd db
+docker compose up
 
-# 2. server
+# 2. server (new terminal, from the project root)
 cd server
 npm install
 cp .env.example .env
 npm run db:setup          # creates the tables and 8 sample events
 npm run dev               # http://localhost:3000
 
-# 3. client (new terminal)
+# 3. client (another new terminal, from the project root)
 cd client
 npm install
 cp .env.example .env
 npm run dev               # http://localhost:5173
 ```
 
-When you are done: `docker compose -f docker-compose.db.yml down`.
+When you are done, press Ctrl+C in the database terminal, then run `docker compose down`.
 
 ## Check your work
 | Task | Command |
