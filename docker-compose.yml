@@ -1,0 +1,18 @@
+# TODO Task 4b: add the db and api services. The client service is given.
+#
+# db service:
+#   - image postgres:15
+#   - env_file ./server/.env.docker
+#   - a named volume club_data mounted at /var/lib/postgresql/data
+# api service:
+#   - build from ./server
+#   - ports "3000:3000"
+#   - env_file ./server/.env.docker
+#   - starts after db (depends_on)
+# Also declare the club_data volume at the top level.
+
+services:
+  client:
+    build: ./client
+    ports:
+      - "8080:80"

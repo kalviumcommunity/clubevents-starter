@@ -1,0 +1,24 @@
+{
+  "name": "clubevents-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env --watch src/server.js",
+    "start": "node src/server.js",
+    "start:prod": "node scripts/start-prod.js",
+    "db:setup": "prisma migrate deploy",
+    "test": "node --env-file=.env --test tests/task1.test.js tests/task2.test.js tests/task5.test.js",
+    "test:1": "node --env-file=.env --test tests/task1.test.js",
+    "test:2": "node --env-file=.env --test tests/task2.test.js",
+    "test:5": "node --env-file=.env --test tests/task5.test.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "express-validator": "^7.1.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.0.0"
+  }
+}
