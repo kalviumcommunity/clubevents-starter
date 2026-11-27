@@ -6,14 +6,19 @@ pass=0; fail=0
 ok()  { echo "PASS  $1"; pass=$((pass+1)); }
 bad() { echo "FAIL  $1"; fail=$((fail+1)); }
 
+# Comment lines are ignored, so the TODO notes do not count.
+DF=$(grep -v '^\s*#' server/Dockerfile 2>/dev/null)
+DC=$(grep -v '^\s*#' docker-compose.yml 2>/dev/null)
+
 [ -f server/Dockerfile ] && ok "server/Dockerfile exists" || bad "server/Dockerfile exists"
 for want in "FROM node:20-alpine" "npm ci" "prisma generate" "EXPOSE 3000" "CMD"; do
-  grep -q "$want" server/Dockerfile 2>/dev/null && ok "Dockerfile has: $want" || bad "Dockerfile has: $want"
+  echo "$DF" | grep -q "$want" && ok "Dockerfile has: $want" || bad "Dockerfile has: $want"
 done
-grep -qE "^\s*image:\s*postgres:15" docker-compose.yml && ok "compose has a postgres:15 db service" || bad "compose has a postgres:15 db service"
-grep -q "/var/lib/postgresql/data" docker-compose.yml && ok "db service mounts the data folder" || bad "db service mounts the data folder"
-grep -qE "^volumes:" docker-compose.yml && ok "named volume declared at the top level" || bad "named volume declared at the top level"
+echo "$DC" | grep -qE "^\s*image:\s*postgres:15" && ok "compose has a postgres:15 db service" || bad "compose has a postgres:15 db service"
+echo "$DC" | grep -q "/var/lib/postgresql/data" && ok "db service mounts the data folder" || bad "db service mounts the data folder"
+echo "$DC" | grep -qE "^volumes:" && ok "named volume declared at the top level" || bad "named volume declared at the top level"
 
+if ! echo "$DC" | grep -qE "^\s+api:"; then bad "compose has an api service"; else ok "compose has an api service"; fi
 docker compose down -v >/dev/null 2>&1
 if docker compose up --build -d >/tmp/compose-up.log 2>&1; then ok "docker compose up --build succeeds"; else bad "docker compose up --build succeeds"; tail -5 /tmp/compose-up.log; fi
 
